@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Segmented Display Creator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+        <h1>Segment Display Creator & Sandbox</h1>
+
+        <div class="toolbar">
+            <button id="btn-design" class="active" onclick="setMode('design')">1. Draw Layout</button>
+            <button id="btn-simulate" onclick="setMode('simulate')">2. Test Display</button>
+            <button id="btn-clear" onclick="clearCanvas()">Clear All</button>
+
+            <button id="btn-export" onclick="exportLayout()">Save File</button>
+            <button id="btn-import" onclick="document.getElementById('import-file').click()">Load File</button>
+            <input type="file" id="import-file" accept=".json" style="display: none;" onchange="importLayout(event)">
+        </div>
+
+        <div class="canvas-wrapper">
+            <canvas id="displayCanvas" width="400" height="500"></canvas>
+        </div>
+
+        <p class="instructions">Current Mode: <span id="current-mode">Draw Layout</span>.</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
